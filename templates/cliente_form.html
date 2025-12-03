@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:720px">
+  <h2>Novo Cliente</h2>
+  <form method="post">
+    <label>Nome</label><input name="nome" required>
+    <label>Documento</label><input name="documento">
+    <label>Telefone</label><input name="telefone">
+    <button class="btn" type="submit">Salvar</button>
+    <a class="btn ghost" href="{{ url_for('clientes') }}">Voltar</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Iniciar Venda</h2>
+<div class="card">
+  <form method="post">
+    <label>Cliente</label>
+    <select name="cliente_id">
+      <option value="">--</option>{% for c in clientes %}<option value="{{ c.id }}">{{ c.nome }}</option>{% endfor %}
+    </select>
+    <label>Produto</label>
+    <select name="produto_id">{% for p in produtos %}<option value="{{ p.id }}">{{ p.nome }}</option>{% endfor %}</select>
+    <label>Lote</label>
+    <select name="lote_id">{% for l in lotes %}<option value="{{ l.id }}">{{ l.produto_nome }} - {{ l.lote }} ({{ l.quantidade }})</option>{% endfor %}</select>
+    <label>Quantidade</label><input type="number" name="quantidade" value="1" min="1">
+    <label>Receita válida (somente se controlado)</label>
+    <select name="receita_id"><option value="">--</option>{% for r in receitas_validas %}<option value="{{ r.id }}">{{ r.id }} - {{ r.arquivo }}</option>{% endfor %}</select>
+    <button class="btn" type="submit">Iniciar venda</button>
+  </form>
+</div>
+{% endblock %}

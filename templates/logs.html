@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Logs de Auditoria</h2>
+<div class="card">
+  <table>
+    <thead><tr><th>ID</th><th>Usuário</th><th>Ação</th><th>Detalhe</th><th>Data</th></tr></thead>
+    <tbody>
+      {% for l in logs %}<tr><td>{{ l.id }}</td><td>{{ l.usuario_nome }}</td><td>{{ l.acao }}</td><td>{{ l.detalhe }}</td><td>{{ l.criado_em }}</td></tr>{% else %}<tr><td colspan="5">Sem logs.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

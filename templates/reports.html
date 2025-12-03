@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Relatórios</h2>
+
+<div class="card">
+  <h4>Estoque por validade</h4>
+  <table>
+    <thead><tr><th>Produto</th><th>Lote</th><th>Validade</th><th>Qtde</th></tr></thead>
+    <tbody>
+      {% for e in estoque %}<tr><td>{{ e.produto_nome }}</td><td>{{ e.lote }}</td><td>{{ e.validade }}</td><td>{{ e.quantidade }}</td></tr>{% else %}<tr><td colspan="4">Sem dados</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h4>Vendas por produto</h4>
+  <table>
+    <thead><tr><th>Produto</th><th>Total vendido</th></tr></thead>
+    <tbody>
+      {% for v in vendas_por_produto %}<tr><td>{{ v.produto_nome }}</td><td>{{ v.total_vendido }}</td></tr>{% else %}<tr><td colspan="2">Sem dados</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h4>Vendas controladas vinculadas a receita</h4>
+  <table>
+    <thead><tr><th>Venda</th><th>Data</th><th>Total</th><th>Receita ID</th><th>Cliente</th></tr></thead>
+    <tbody>
+      {% for v in vendas_controladas %}<tr><td>{{ v.id }}</td><td>{{ v.data }}</td><td>{{ v.total }}</td><td>{{ v.receita_id }}</td><td>{{ v.cliente }}</td></tr>{% else %}<tr><td colspan="5">Sem dados</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

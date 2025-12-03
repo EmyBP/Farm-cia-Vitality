@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Promoções</h2>
+<div class="card">
+  <h4>Lotes elegíveis (≤30 dias)</h4>
+  <form method="post">
+    <label>Escolha um lote</label>
+    <select name="lote_id">{% for c in candidatos %}<option value="{{ c.id }}">{{ c.produto_nome }} — {{ c.lote }} — {{ c.dias }} dias</option>{% endfor %}</select>
+    <label>Motivo</label><textarea name="motivo"></textarea>
+    <button class="btn" type="submit">Solicitar promoção</button>
+  </form>
+</div>
+
+<div class="card">
+  <h4>Pedidos</h4>
+  <table>
+    <thead><tr><th>ID</th><th>Produto</th><th>Lote</th><th>Solicitante</th><th>Status</th><th>Ações</th></tr></thead>
+    <tbody>
+      {% for p in pedidos %}
+      <tr>
+        <td>{{ p.id }}</td><td>{{ p.produto_nome }}</td><td>{{ p.lote_nome }}</td><td>{{ p.solicitante }}</td><td>{{ p.status }}</td>
+        <td>
+          {% if session.usuario_papel == 'gerente' and p.status == 'pendente' %}
+            <a class="btn" href="{{ url_for('promocao_decidir', pid=p.id, acao='aprovar') }}">Aprovar</a>
+            <a class="btn ghost" href="{{ url_for('promocao_decidir', pid=p.id, acao='rejeitar') }}">Rejeitar</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}<tr><td colspan="6">Nenhum pedido.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Lotes</h2>
+<div class="card">
+  <a class="btn" href="{{ url_for('lote_novo') }}">+ Novo lote</a>
+</div>
+<div class="card">
+  <table>
+    <thead><tr><th>ID</th><th>Produto</th><th>Lote</th><th>Validade</th><th>Qtde</th><th>Fornecedor</th><th>Promo?</th><th>Ações</th></tr></thead>
+    <tbody>
+      {% for l in lotes %}
+      <tr>
+        <td>{{ l.id }}</td>
+        <td>{{ l.produto_nome }}</td>
+        <td>{{ l.lote }}</td>
+        <td>{{ l.validade }}</td>
+        <td>{{ l.quantidade }}</td>
+        <td>{{ l.fornecedor_nome }}</td>
+        <td>{{ 'Sim' if l.promocao else 'Não' }}</td>
+        <td><a class="btn danger" href="{{ url_for('lote_excluir', lid=l.id) }}" onclick="return confirm('Excluir lote?')">Excluir</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8">Nenhum lote cadastrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

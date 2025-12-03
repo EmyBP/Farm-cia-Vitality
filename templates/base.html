@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Farmácia Vitality</title>
+  <style>
+
+*{
+  box-sizing:border-box;
+  font-family:"Inter",Arial,Helvetica,sans-serif;
+}
+
+body{
+  margin:0;
+  background:#f4f8ff;
+  color:#1f2a3a;
+}
+
+.topbar{
+  background:linear-gradient(90deg,#5fa8f5,#7ab8ff);
+  color:#fff;
+  padding:14px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+.brand{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-0.5px;
+}
+
+.container{
+  padding:20px;
+  max-width:1300px;
+  margin:0 auto;
+}
+
+.grid{
+  display:flex;
+  gap:22px;
+}
+
+nav.sidebar{
+  width:240px;
+  background:#ffffff;
+  padding:16px;
+  border-radius:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  border:1px solid #e5edff;
+}
+
+nav.sidebar a{
+  display:block;
+  padding:10px 14px;
+  color:#234a7a;
+  text-decoration:none;
+  border-radius:8px;
+  margin-bottom:8px;
+  font-weight:500;
+  transition:0.2s;
+}
+
+nav.sidebar a:hover{
+  background:#e8f1ff;
+  color:#1e3a65;
+}
+
+main.content{
+  flex:1;
+  padding:12px;
+}
+
+.card{
+  background:#ffffff;
+  padding:16px;
+  border-radius:12px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.05);
+  border:1px solid #e5edff;
+  margin-bottom:14px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  padding:10px;
+  border-bottom:1px solid #e6edff;
+  text-align:left;
+}
+
+th{
+  background:#eaf2ff;
+  color:#1e3a65;
+  font-weight:600;
+}
+
+.btn{
+  display:inline-block;
+  padding:10px 14px;
+  border-radius:8px;
+  background:#5fa8f5;
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+  transition:0.2s;
+}
+
+.btn:hover{
+  background:#4e98e7;
+}
+
+.btn.ghost{
+  background:#ffffff;
+  color:#3366a8;
+  border:1px solid #aecbff;
+}
+
+.btn.ghost:hover{
+  background:#e8f1ff;
+}
+
+.btn.danger{
+  background:#e74c3c;
+}
+
+
+.flash{
+  padding:12px;
+  border-radius:8px;
+  margin-bottom:12px;
+  font-weight:500;
+}
+
+.flash.sucesso{
+  background:#e2f7e9;
+  color:#0c6f2a;
+}
+
+.flash.erro{
+  background:#ffe8e8;
+  color:#b00020;
+}
+
+
+form input, form select, form textarea {
+  width:100%;
+  padding:10px;
+  margin-top:6px;
+  margin-bottom:10px;
+  border:1px solid #ccd9f7;
+  border-radius:8px;
+  background:#f9fbff;
+}
+
+form input:focus, form select:focus, form textarea:focus{
+  outline:none;
+  border-color:#4e98e7;
+  box-shadow:0 0 4px rgba(78,152,231,0.3);
+}
+
+footer{
+  padding:12px;
+  text-align:center;
+  color:#6e7c98;
+  margin-top:20px;
+}
+
+.small{
+  font-size:13px;
+  color:#020f24;}
+
+  .stats {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  text-align: center;
+}
+
+.stat-card .label {
+  color: #6a7a92;
+  font-size: 14px;
+}
+
+.stat-card .value {
+  font-size: 28px;
+  font-weight: bold;
+  color: #0d3b66;
+}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Farmácia Vitality</div>
+    <div>
+      {% if session.usuario_nome %}
+        <span class="small">Olá, {{ session.usuario_nome }} ({{ session.usuario_papel }})</span>
+        <a class="btn ghost" href="{{ url_for('logout') }}">Sair</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="container grid" style="margin-top:18px">
+    <nav class="sidebar">
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('produtos') }}">Produtos</a>
+      <a href="{{ url_for('lotes') }}">Lotes</a>
+      <a href="{{ url_for('fornecedores') }}">Fornecedores</a>
+      <a href="{{ url_for('clientes') }}">Clientes</a>
+      <a href="{{ url_for('medicos') }}">Médicos</a>
+      <a href="{{ url_for('receitas') }}">Receitas</a>
+      <a href="{{ url_for('venda_nova') }}">Iniciar Venda</a>
+      <a href="{{ url_for('promocoes') }}">Promoções</a>
+      <a href="{{ url_for('relatorios') }}">Relatórios</a>
+      {% if session.usuario_papel == 'gerente' %}
+        <a href="{{ url_for('logs') }}">Logs</a>
+      {% endif %}
+    </nav>
+
+    <main class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat,msg in messages %}
+            <div class="flash {{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <footer>
+    Farmácia Vitality — sistema de gestão (protótipo). <span class="small">Use apenas para testes.</span>
+  </footer>
+</body>
+</html>

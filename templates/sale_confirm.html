@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Confirmar Venda #{{ venda.id }}</h2>
+<div class="card">
+  <p><strong>Cliente:</strong> {{ venda.cliente_nome or '—' }}</p>
+  <p><strong>Atendente:</strong> {{ venda.atendente_nome or '—' }}</p>
+  <h4>Itens</h4>
+  <table>
+    <thead><tr><th>Produto</th><th>Lote</th><th>Qtd</th><th>Preço unit.</th></tr></thead>
+    <tbody>
+      {% for it in itens %}
+      <tr><td>{{ it.produto_nome }}</td><td>{{ it.lote_nome }}</td><td>{{ it.quantidade }}</td><td>{{ it.preco_unitario }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <form method="post" style="margin-top:10px">
+    <button class="btn" name="acao" value="confirmar" type="submit">Confirmar venda</button>
+    <button class="btn ghost" name="acao" value="cancelar" type="submit">Cancelar venda</button>
+  </form>
+</div>
+{% endblock %}

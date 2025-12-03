@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Clientes</h2>
+<div class="card">
+  <a class="btn" href="{{ url_for('cliente_novo') }}">+ Novo cliente</a>
+</div>
+<div class="card">
+  <table>
+    <thead><tr><th>ID</th><th>Nome</th><th>Documento</th><th>Telefone</th></tr></thead>
+    <tbody>
+      {% for c in clientes %}<tr><td>{{ c.id }}</td><td>{{ c.nome }}</td><td>{{ c.documento }}</td><td>{{ c.telefone }}</td></tr>{% else %}<tr><td colspan="4">Nenhum cliente.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

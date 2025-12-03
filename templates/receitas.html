@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Receitas</h2>
+<div class="card">
+  <form method="post" enctype="multipart/form-data">
+    <label>Cliente</label>
+    <select name="cliente_id">
+      <option value="">--</option>
+      {% for c in clientes %}<option value="{{ c.id }}">{{ c.nome }}</option>{% endfor %}
+    </select>
+    <label>Médico</label>
+    <select name="medico_id">
+      <option value="">--</option>
+      {% for m in medicos %}<option value="{{ m.id }}">{{ m.nome }}</option>{% endfor %}
+    </select>
+    <label>Data prescrição</label><input type="date" name="data_prescricao">
+    <label>Arquivo (png,jpg,pdf)</label><input type="file" name="arquivo" required>
+    <button class="btn" type="submit">Enviar receita</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Receitas enviadas</h3>
+  <table>
+    <thead><tr><th>ID</th><th>Cliente</th><th>Médico</th><th>Data</th><th>Validada</th><th>Ações</th></tr></thead>
+    <tbody>
+      {% for r in recs %}
+      <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.cliente_nome or '—' }}</td>
+        <td>{{ r.medico_nome or '—' }}</td>
+        <td>{{ r.data_prescricao }}</td>
+        <td>{{ 'Sim' if r.validada else 'Não' }}</td>
+        <td>
+          {% if r.arquivo %}<a class="btn ghost" href="{{ url_for('uploaded_file', filename=r.arquivo) }}" target="_blank">Abrir</a>{% endif %}
+          {% if not r.validada and session.usuario_papel in ['farmaceutico','gerente'] %}
+            <a class="btn" href="{{ url_for('receita_validar', rid=r.id) }}">Validar</a>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}<tr><td colspan="6">Nenhuma receita.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

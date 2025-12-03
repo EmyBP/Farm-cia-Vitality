@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:720px">
+  <h2>Novo Lote</h2>
+  <form method="post">
+    <label>Produto</label>
+    <select name="produto_id" required>
+      {% for p in produtos %}<option value="{{ p.id }}">{{ p.nome }}</option>{% endfor %}
+    </select>
+    <label>Lote</label><input name="lote" required>
+    <label>Validade</label><input type="date" name="validade">
+    <label>Quantidade</label><input type="number" name="quantidade" value="0">
+    <label>Fornecedor</label>
+    <select name="fornecedor_id">
+      <option value="">--</option>
+      {% for f in fornecedores %}<option value="{{ f.id }}">{{ f.nome }}</option>{% endfor %}
+    </select>
+    <button class="btn" type="submit">Salvar</button>
+    <a class="btn ghost" href="{{ url_for('lotes') }}">Voltar</a>
+  </form>
+</div>
+{% endblock %}

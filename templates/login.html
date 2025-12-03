@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:520px;margin:30px auto">
+  <h2>Entrar</h2>
+  {% if erro %}<div class="flash erro">{{ erro }}</div>{% endif %}
+  <form method="post">
+    <label>Nome de usuário</label>
+    <input name="username" required placeholder="ex: gerente">
+    <label>Senha</label>
+    <input name="senha" type="password" required>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+  <p class="small" style="margin-top:8px">Ainda não tem conta? <a href="{{ url_for('registrar') }}">Criar conta</a></p>
+</div>
+{% endblock %}

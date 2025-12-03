@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Produtos</h2>
+<div class="card">
+  <a class="btn" href="{{ url_for('produto_novo') }}">+ Novo produto</a>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr><th>ID</th><th>Nome</th><th>Dosagem</th><th>Categoria</th><th>Tipo</th><th>Ações</th></tr></thead>
+    <tbody>
+      {% for p in produtos %}
+      <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.nome }}</td>
+        <td>{{ p.dosagem }}</td>
+        <td>{{ p.categoria }}</td>
+        <td>{{ p.tipo }}</td>
+        <td>
+          <a class="btn ghost" href="{{ url_for('produto_editar', pid=p.id) }}">Editar</a>
+          <a class="btn danger" href="{{ url_for('produto_excluir', pid=p.id) }}" onclick="return confirm('Excluir produto?')">Excluir</a>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">Sem produtos cadastrados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

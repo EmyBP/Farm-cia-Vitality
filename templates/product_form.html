@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:720px">
+  <h2>{% if produto %}Editar Produto{% else %}Novo Produto{% endif %}</h2>
+  {% if erro %}<div class="flash erro">{{ erro }}</div>{% endif %}
+  <form method="post">
+    <label>Nome</label><input name="nome" value="{{ produto.nome if produto else '' }}" required>
+    <label>Dosagem</label><input name="dosagem" value="{{ produto.dosagem if produto else '' }}">
+    <label>Categoria</label><input name="categoria" value="{{ produto.categoria if produto else '' }}">
+    <label>Tipo</label>
+    <select name="tipo">
+      <option value="comum" {% if produto and produto.tipo=='comum' %}selected{% endif %}>Comum</option>
+      <option value="controlado" {% if produto and produto.tipo=='controlado' %}selected{% endif %}>Controlado</option>
+    </select>
+    <button class="btn" type="submit">Salvar</button>
+    <a class="btn ghost" href="{{ url_for('produtos') }}">Voltar</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+
+<div class="stats">
+  <div class="stat-card">
+    <div class="label">Vendas Hoje</div>
+    <div class="value">{{ vendas_hoje }}</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="label">Controlados (mês)</div>
+    <div class="value">{{ vendas_controladas_mes }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Estoque crítico (qtde ≤ 5)</h3>
+  <ul>
+    {% for l in criticos %}
+      <li>{{ l.produto_nome }} — lote {{ l.lote }} — qtde: {{ l.quantidade }}</li>
+    {% else %}<li>Sem lotes críticos</li>{% endfor %}
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Vencimentos próximos (≤ 30 dias)</h3>
+  <ul>
+    {% for l in proximos %}
+      <li>{{ l.produto_nome }} — lote {{ l.lote }} — validade: {{ l.validade }} ({{ l.dias }} dias)</li>
+    {% else %}<li>Nenhum vencimento próximo</li>{% endfor %}
+  </ul>
+</div>
+{% endblock %}
