@@ -207,25 +207,74 @@ def produto_excluir(pid):
 
 @app.route("/fornecedores")
 def fornecedores():
-    if not esta_logado(): return redirect(url_for("login"))
-    con = obter_conexao(); cur = con.cursor(dictionary=True)
+    con = obter_conexao()
+    cur = con.cursor(dictionary=True)
     cur.execute("SELECT * FROM fornecedor ORDER BY nome")
-    dados = cur.fetchall(); con.close()
-    return render_template("fornecedores.html", fornecedores=dados)
+    lista = cur.fetchall()
+    con.close()
+    return render_template("fornecedores.html", fornecedores=lista)
 
-@app.route("/fornecedor/novo", methods=["GET","POST"])
+
+@app.route("/fornecedores/novo", methods=["GET", "POST"])
 def fornecedor_novo():
-    if not esta_logado(): return redirect(url_for("login"))
     if request.method == "POST":
+        # campos do seu DB atual: nome, contato
         nome = request.form.get("nome","").strip()
         contato = request.form.get("contato","").strip()
+        if not nome:
+            flash("Nome do fornecedor obrigatório", "erro")
+            return render_template("fornecedor_form.html", fornecedor=None)
+
         con = obter_conexao(); cur = con.cursor()
-        cur.execute("INSERT INTO fornecedor (nome,contato) VALUES (%s,%s)", (nome,contato))
+        cur.execute("INSERT INTO fornecedor (nome, contato) VALUES (%s, %s)", (nome, contato))
         con.commit(); con.close()
         flash("Fornecedor criado", "sucesso")
         return redirect(url_for("fornecedores"))
-    return render_template("fornecedor_form.html")
 
+    # GET
+    return render_template("fornecedor_form.html", fornecedor=None)
+
+
+@app.route("/fornecedores/salvar", methods=["POST"])
+def fornecedores_salvar():
+
+    fid = request.form.get("id")
+    nome = request.form.get("nome","").strip()
+    contato = request.form.get("contato","").strip()
+
+    if not nome:
+        flash("Nome do fornecedor obrigatório", "erro")
+        return redirect(url_for("fornecedores"))
+
+    con = obter_conexao(); cur = con.cursor()
+    if fid:
+        cur.execute("UPDATE fornecedor SET nome=%s, contato=%s WHERE id=%s", (nome, contato, fid))
+        flash("Fornecedor atualizado", "sucesso")
+    else:
+        cur.execute("INSERT INTO fornecedor (nome, contato) VALUES (%s, %s)", (nome, contato))
+        flash("Fornecedor criado", "sucesso")
+    con.commit(); con.close()
+    return redirect(url_for("fornecedores"))
+
+
+@app.route("/fornecedores/editar/<int:fid>", methods=["GET"])
+def fornecedor_editar(fid):
+    con = obter_conexao(); cur = con.cursor(dictionary=True)
+    cur.execute("SELECT * FROM fornecedor WHERE id=%s", (fid,))
+    f = cur.fetchone(); con.close()
+    if not f:
+        flash("Fornecedor não encontrado", "erro")
+        return redirect(url_for("fornecedores"))
+    return render_template("fornecedor_form.html", fornecedor=f)
+
+
+@app.route("/fornecedores/excluir/<int:fid>", methods=["GET"])
+def fornecedor_excluir(fid):
+    con = obter_conexao(); cur = con.cursor()
+    cur.execute("DELETE FROM fornecedor WHERE id=%s", (fid,))
+    con.commit(); con.close()
+    flash("Fornecedor removido", "info")
+    return redirect(url_for("fornecedores"))    
 
 @app.route("/lotes")
 def lotes():

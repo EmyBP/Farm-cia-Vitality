@@ -1,33 +1,28 @@
 {% extends "base.html" %}
-{% block conteudo %}
+{% block content %}
 
-<h2>Lista de Fornecedores</h2>
-
-<a href="/fornecedores/novo" class="btn">Cadastrar Novo Fornecedor</a>
+<h2>Fornecedores</h2>
+<a class="btn" href="{{ url_for('fornecedor_novo') }}">Cadastrar Novo</a>
 
 <table>
-    <tr>
-        <th>ID</th>
-        <th>Nome</th>
-        <th>CNPJ</th>
-        <th>Telefone</th>
-        <th>Endereço</th>
-        <th>Ações</th>
-    </tr>
-
-    {% for f in fornecedores %}
-    <tr>
-        <td>{{ f.id }}</td>
-        <td>{{ f.nome }}</td>
-        <td>{{ f.cnpj }}</td>
-        <td>{{ f.telefone }}</td>
-        <td>{{ f.endereco }}</td>
-        <td>
-            <a class="btn" href="/fornecedores/editar/{{ f.id }}">Editar</a>
-            <a class="btn delete" href="/fornecedores/excluir/{{ f.id }}">Excluir</a>
-        </td>
-    </tr>
-    {% endfor %}
+<thead>
+<tr><th>ID</th><th>Nome</th><th>Contato</th><th>Ações</th></tr>
+</thead>
+<tbody>
+{% for f in fornecedores %}
+<tr>
+  <td>{{ f.id }}</td>
+  <td>{{ f.nome }}</td>
+  <td>{{ f.contato or '' }}</td>
+  <td>
+    <a class="btn" href="{{ url_for('fornecedor_editar', fid=f.id) }}">Editar</a>
+    <a class="btn" href="{{ url_for('fornecedor_excluir', fid=f.id) }}">Excluir</a>
+  </td>
+</tr>
+{% else %}
+<tr><td colspan="4">Nenhum fornecedor cadastrado.</td></tr>
+{% endfor %}
+</tbody>
 </table>
 
 {% endblock %}

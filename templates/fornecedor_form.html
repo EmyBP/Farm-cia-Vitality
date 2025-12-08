@@ -1,12 +1,20 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="card" style="max-width:720px">
-  <h2>Novo Fornecedor</h2>
-  <form method="post">
-    <label>Nome</label><input name="nome" required>
-    <label>Contato</label><input name="contato">
-    <button class="btn" type="submit">Salvar</button>
-    <a class="btn ghost" href="{{ url_for('fornecedores') }}">Voltar</a>
-  </form>
-</div>
+
+<h2>{{ fornecedor and 'Editar Fornecedor' or 'Novo Fornecedor' }}</h2>
+
+<form action="{{ url_for('fornecedores_salvar') }}" method="post">
+    {% if fornecedor %}
+      <input type="hidden" name="id" value="{{ fornecedor.id }}">
+    {% endif %}
+    <label>Nome</label>
+    <input type="text" name="nome" value="{{ fornecedor.nome if fornecedor else '' }}" required>
+
+    <label>Contato</label>
+    <input type="text" name="contato" value="{{ fornecedor.contato if fornecedor else '' }}">
+
+    <button type="submit" class="btn">Salvar</button>
+    <a href="{{ url_for('fornecedores') }}" class="btn ghost">Cancelar</a>
+</form>
+
 {% endblock %}

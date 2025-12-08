@@ -1,250 +1,458 @@
 <!doctype html>
 <html lang="pt-br">
 <head>
-  <meta charset="utf-8">
-  <title>Farmácia Vitality</title>
-  <style>
+<meta charset="utf-8">
+<title>Farmácia Vitality</title>
 
+<!-- Fonte moderna -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ========================= */
+/*  VARIÁVEIS DE TEMA        */
+/* ========================= */
+:root {
+  --primary: #007BFF;
+  --primary-hover: #0056b3;
+
+  --success: #28a745;
+  --warning: #ffc107;
+  --danger: #dc3545;
+  --danger-hover: #c82333;
+
+  --bg: #f2f6fc;
+  --bg-card: #ffffff;
+  --bg-topbar: #e9f1ff;
+  --bg-sidebar: #ffffff;
+
+  --border: #d6e4ff;
+  --border-card: #e1e9ff;
+
+  --text: #1a2a3a;
+  --text-alt: #234a7a;
+
+  --hover-row: #f5f9ff;
+}
+
+/* ========================= */
+/*  TEMA ESCURO              */
+/* ========================= */
+.dark {
+  --primary: #4da6ff;
+  --primary-hover: #2c83d6;
+
+  --success: #28a745;
+  --warning: #ffc107;
+  --danger: #ff4d4d;
+  --danger-hover: #d63b3b;
+
+  --bg: #0f1117;
+  --bg-card: #151821;
+  --bg-topbar: #151821;
+  --bg-sidebar: #1a1d27;
+
+  --border: #222633;
+  --border-card: #2a2f3f;
+
+  --text: #e4e6eb;
+  --text-alt: #8ab4ff;
+
+  --hover-row: #1f2331;
+}
+
+/* ========================= */
+/*  GERAL                    */
+/* ========================= */
 *{
   box-sizing:border-box;
   font-family:"Inter",Arial,Helvetica,sans-serif;
+  transition:0.2s ease;
 }
 
 body{
   margin:0;
-  background:#f4f8ff;
-  color:#1f2a3a;
+  background:var(--bg);
+  color:var(--text);
 }
 
+a{ text-decoration:none; }
+
+/* ========================= */
+/*  TOPO                     */
+/* ========================= */
 .topbar{
-  background:linear-gradient(90deg,#5fa8f5,#7ab8ff);
-  color:#fff;
-  padding:14px 22px;
+  background:var(--bg-topbar);
+  padding:16px 28px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  box-shadow:0 3px 10px rgba(0,0,0,0.08);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 2px 10px rgba(0,0,0,0.06);
 }
 
 .brand{
-  font-size:22px;
-  font-weight:800;
-  letter-spacing:-0.5px;
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 
+.brand strong{
+  font-size:22px;
+  color:var(--text-alt);
+  font-weight:700;
+}
+
+.theme-toggle{
+  padding:10px 16px;
+  border-radius:10px;
+  background:var(--primary);
+  color:white;
+  cursor:pointer;
+  border:none;
+  font-weight:600;
+}
+.theme-toggle:hover{
+  background:var(--primary-hover);
+}
+
+/* ========================= */
+/*  LAYOUT                   */
+/* ========================= */
 .container{
-  padding:20px;
-  max-width:1300px;
+  padding:26px;
+  max-width:1500px;
   margin:0 auto;
 }
 
 .grid{
   display:flex;
-  gap:22px;
+  gap:26px;
+  flex-wrap: wrap;
 }
 
+/* ========================= */
+/*  SIDEBAR                  */
+/* ========================= */
 nav.sidebar{
-  width:240px;
-  background:#ffffff;
-  padding:16px;
-  border-radius:14px;
-  box-shadow:0 6px 18px rgba(0,0,0,0.06);
-  border:1px solid #e5edff;
+  width:260px;
+  background:var(--bg-sidebar);
+  padding:20px;
+  border-radius:18px;
+  border:1px solid var(--border);
+  box-shadow:0 4px 12px rgba(0,0,0,0.06);
+  flex: 0 0 260px;
+}
+
+nav.sidebar h3{
+  font-size:13px;
+  color:var(--text-alt);
+  margin-bottom:12px;
+  text-transform:uppercase;
+  letter-spacing:1px;
 }
 
 nav.sidebar a{
-  display:block;
-  padding:10px 14px;
-  color:#234a7a;
-  text-decoration:none;
-  border-radius:8px;
+  position: relative;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  color:var(--text);
+  border-radius:10px;
   margin-bottom:8px;
   font-weight:500;
-  transition:0.2s;
+  transition:0.3s;
+}
+
+nav.sidebar a::before {
+  content:"";
+  position: absolute;
+  left:0;
+  top:0;
+  width:4px;
+  height:100%;
+  background:var(--primary);
+  opacity:0;
+  border-radius:0 4px 4px 0;
+  transition:0.3s;
+}
+
+nav.sidebar a:hover::before{
+  opacity:1;
 }
 
 nav.sidebar a:hover{
-  background:#e8f1ff;
-  color:#1e3a65;
+  background:var(--hover-row);
 }
 
+/* ========================= */
+/*  CONTEÚDO                 */
+/* ========================= */
 main.content{
-  flex:1;
-  padding:12px;
+  flex:1 1 700px;
+  padding:10px;
 }
 
+/* ========================= */
+/*  CARDS                    */
+/* ========================= */
 .card{
-  background:#ffffff;
-  padding:16px;
-  border-radius:12px;
-  box-shadow:0 8px 24px rgba(0,0,0,0.05);
-  border:1px solid #e5edff;
-  margin-bottom:14px;
+  background:var(--bg-card);
+  padding:30px;
+  border-radius:16px;
+  border:1px solid var(--border-card);
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  margin-bottom:20px;
+  transition:0.3s;
 }
 
+.card:hover{
+  transform: translateY(-3px);
+}
+
+/* ========================= */
+/*  TABELAS                  */
+/* ========================= */
 table{
   width:100%;
   border-collapse:collapse;
-}
-
-th,td{
-  padding:10px;
-  border-bottom:1px solid #e6edff;
-  text-align:left;
+  border-radius:12px;
+  overflow:hidden;
 }
 
 th{
-  background:#eaf2ff;
-  color:#1e3a65;
-  font-weight:600;
+  background:var(--hover-row);
+  padding:16px;
+  color:var(--text-alt);
+  font-size:14px;
+  border-bottom:2px solid var(--border-card);
+  text-align:left;
 }
 
+td{
+  padding:16px;
+  border-bottom:1px solid var(--border-card);
+}
+
+/* LINHAS ZEBRADAS */
+table tr:nth-child(even) td{
+  background: var(--hover-row);
+}
+
+/* HOVER */
+tr:hover td{
+  background:var(--hover-row);
+}
+
+/* ========================= */
+/*  BOTÕES                   */
+/* ========================= */
 .btn{
-  display:inline-block;
-  padding:10px 14px;
-  border-radius:8px;
-  background:#5fa8f5;
-  color:#fff;
-  text-decoration:none;
+  padding:11px 16px;
+  border-radius:10px;
+  background:var(--primary);
+  color:white;
   font-weight:500;
-  transition:0.2s;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+  transition: all 0.2s;
 }
-
 .btn:hover{
-  background:#4e98e7;
+  background:var(--primary-hover);
+  transform: translateY(-2px);
 }
 
 .btn.ghost{
-  background:#ffffff;
-  color:#3366a8;
-  border:1px solid #aecbff;
+  background:transparent;
+  border:1px solid var(--primary);
+  color:var(--primary);
 }
-
 .btn.ghost:hover{
-  background:#e8f1ff;
+  background:var(--primary);
+  color:white;
 }
 
 .btn.danger{
-  background:#e74c3c;
+  background:var(--danger);
+}
+.btn.danger:hover{
+  background:var(--danger-hover);
 }
 
-
-.flash{
-  padding:12px;
-  border-radius:8px;
-  margin-bottom:12px;
-  font-weight:500;
-}
-
-.flash.sucesso{
-  background:#e2f7e9;
-  color:#0c6f2a;
-}
-
-.flash.erro{
-  background:#ffe8e8;
-  color:#b00020;
-}
-
-
-form input, form select, form textarea {
+/* ========================= */
+/*  FORMULÁRIOS              */
+/* ========================= */
+form input, form select, form textarea{
   width:100%;
-  padding:10px;
-  margin-top:6px;
-  margin-bottom:10px;
-  border:1px solid #ccd9f7;
-  border-radius:8px;
-  background:#f9fbff;
-}
-
-form input:focus, form select:focus, form textarea:focus{
-  outline:none;
-  border-color:#4e98e7;
-  box-shadow:0 0 4px rgba(78,152,231,0.3);
-}
-
-footer{
   padding:12px;
+  margin-top:6px;
+  margin-bottom:14px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--bg-card);
+  color:var(--text);
+}
+form input:focus,
+form select:focus,
+form textarea:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 6px var(--primary);
+}
+
+/* ========================= */
+/*  ALERTAS MODERNOS         */
+/* ========================= */
+.flash {
+  position: relative;
+  padding:16px 20px 16px 50px;
+  border-radius:14px;
+  margin-bottom:16px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  animation: slideIn 0.35s ease;
+  box-shadow:0 4px 12px rgba(0,0,0,0.06);
+  border-left:5px solid var(--primary);
+}
+
+.flash::before {
+  position:absolute;
+  left:16px;
+  font-size:20px;
+}
+
+.flash.sucesso {
+  background:#d4fae0;
+  color:#0f7b3a;
+}
+.flash.sucesso::before{ content:"✔️"; }
+
+.flash.erro {
+  background:#ffe1e1;
+  color:#b60f0f;
+}
+.flash.erro::before{ content:"❌"; }
+
+.flash.alerta {
+  background:#fff8d6;
+  color:#8a7000;
+}
+.flash.alerta::before{ content:"⚠️"; }
+
+.flash.info {
+  background:#ddecff;
+  color:#0f3e8a;
+}
+.flash.info::before{ content:"ℹ️"; }
+
+@keyframes slideIn {
+  from { opacity:0; transform: translateX(-15px); }
+  to { opacity:1; transform: translateX(0); }
+}
+
+/* ========================= */
+/*  RODAPÉ                   */
+/* ========================= */
+footer{
+  padding:16px;
   text-align:center;
-  color:#6e7c98;
-  margin-top:20px;
+  color:var(--text-alt);
+  margin-top:26px;
 }
 
-.small{
-  font-size:13px;
-  color:#020f24;}
-
-  .stats {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 20px;
+/* ========================= */
+/*  TABELA AÇÕES FLEX        */
+/* ========================= */
+td.actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    white-space: nowrap !important;
 }
 
-.stat-card {
-  flex: 1;
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 18px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-  text-align: center;
-}
+td, th { vertical-align: middle !important; }
 
-.stat-card .label {
-  color: #6a7a92;
-  font-size: 14px;
-}
-
-.stat-card .value {
-  font-size: 28px;
-  font-weight: bold;
-  color: #0d3b66;
-}
-
-  </style>
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">Farmácia Vitality</div>
-    <div>
-      {% if session.usuario_nome %}
-        <span class="small">Olá, {{ session.usuario_nome }} ({{ session.usuario_papel }})</span>
-        <a class="btn ghost" href="{{ url_for('logout') }}">Sair</a>
-      {% endif %}
-    </div>
-  </header>
 
-  <div class="container grid" style="margin-top:18px">
-    <nav class="sidebar">
-      <a href="{{ url_for('dashboard') }}">Dashboard</a>
-      <a href="{{ url_for('produtos') }}">Produtos</a>
-      <a href="{{ url_for('lotes') }}">Lotes</a>
-      <a href="{{ url_for('fornecedores') }}">Fornecedores</a>
-      <a href="{{ url_for('clientes') }}">Clientes</a>
-      <a href="{{ url_for('medicos') }}">Médicos</a>
-      <a href="{{ url_for('receitas') }}">Receitas</a>
-      <a href="{{ url_for('venda_nova') }}">Iniciar Venda</a>
-      <a href="{{ url_for('promocoes') }}">Promoções</a>
-      <a href="{{ url_for('relatorios') }}">Relatórios</a>
-      {% if session.usuario_papel == 'gerente' %}
-        <a href="{{ url_for('logs') }}">Logs</a>
-      {% endif %}
-    </nav>
+<header class="topbar">
 
-    <main class="content">
-      {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-          {% for cat,msg in messages %}
-            <div class="flash {{ cat }}">{{ msg }}</div>
-          {% endfor %}
-        {% endif %}
-      {% endwith %}
-
-      {% block content %}{% endblock %}
-    </main>
+  <div class="brand">
+    <strong>Farmácia Vitality</strong>
   </div>
 
-  <footer>
-    Farmácia Vitality — sistema de gestão (protótipo). <span class="small">Use apenas para testes.</span>
-  </footer>
+  <div>
+    <button class="theme-toggle" onclick="toggleTheme()">Alternar Tema</button>
+
+    {% if session.usuario_nome %}
+      <span style="margin-left:18px;">Olá, {{ session.usuario_nome }} ({{ session.usuario_papel }})</span>
+      <a class="btn ghost" href="{{ url_for('logout') }}">Sair</a>
+    {% endif %}
+  </div>
+
+</header>
+
+<div class="container grid">
+
+  <nav class="sidebar">
+
+    <h3>Menu</h3>
+
+    <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+    <a href="{{ url_for('produtos') }}">💊 Produtos</a>
+    <a href="{{ url_for('lotes') }}">📦 Lotes</a>
+    <a href="{{ url_for('fornecedores') }}">🏭 Fornecedores</a>
+    <a href="{{ url_for('clientes') }}">🧍 Clientes</a>
+    <a href="{{ url_for('medicos') }}">⚕️ Médicos</a>
+    <a href="{{ url_for('receitas') }}">📄 Receitas</a>
+    <a href="{{ url_for('venda_nova') }}">🛒 Iniciar Venda</a>
+    <a href="{{ url_for('promocoes') }}">🏷️ Promoções</a>
+    <a href="{{ url_for('relatorios') }}">📊 Relatórios</a>
+
+    {% if session.usuario_papel == 'gerente' %}
+      <a href="{{ url_for('logs') }}">🗂️ Logs</a>
+    {% endif %}
+  </nav>
+
+  <main class="content">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat,msg in messages %}
+          <div class="flash {{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+</div>
+
+<footer>
+  Farmácia Vitality — Sistema de Gestão <br>
+  <small>Versão de testes.</small>
+</footer>
+
+<script>
+function toggleTheme(){
+    document.body.classList.toggle('dark');
+    if(document.body.classList.contains('dark')){
+        localStorage.setItem('tema', 'dark');
+    } else {
+        localStorage.setItem('tema', 'light');
+    }
+}
+if(localStorage.getItem('tema') === 'dark'){
+    document.body.classList.add('dark');
+}
+</script>
+
 </body>
 </html>
